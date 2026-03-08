@@ -1,0 +1,1985 @@
+/*
+ * Tokyo Night Discord Theme
+ * A Discord port of the VS Code "Tokyo Night" theme.
+ *
+ * Background (Night): #1a1b26
+ * Foreground:         #a9b1d6
+ * Comments:           #565f89
+ * Terminal Black:     #414868
+ * Variables:          #c0caf5
+ * Strings:            #9ece6a
+ * Functions:          #7aa2f7
+ * Keywords:           #bb9af7
+ * Constants:          #ff9e64
+ * Red:                #f7768e
+ * Green:              #73daca
+ * Yellow:             #e0af68
+ * Cyan:               #7dcfff
+ * Blue:               #7aa2f7
+ * Magenta:            #bb9af7
+ * White:              #c0caf5
+ */
+
+/* ====================================================================
+   SECTION 1: CSS Variables — Discord Theme Tokens
+   ==================================================================== */
+
+.theme-dark {
+  /* ---- Core Text Colors ---- */
+  --header-primary: #c0caf5;
+  --header-secondary: #565f89;
+  --text-normal: #a9b1d6;
+  --text-muted: #565f89;
+  --text-link: #7aa2f7;
+  --text-positive: #9ece6a;
+  --text-warning: #e0af68;
+  --text-danger: #f7768e;
+
+  /* ---- Interactive Colors ---- */
+  --interactive-normal: #6272a4;
+  --interactive-hover: #9aa5ce;
+  --interactive-active: #c0caf5;
+  --interactive-muted: #414868;
+
+  /* ---- Background Colors ---- */
+  --background-primary: #1a1b26;
+  --background-secondary: #16161e;
+  --background-secondary-alt: #13131a;
+  --background-tertiary: #13131a;
+  --background-accent: #414868;
+  --background-floating: #16161e;
+  --background-nested-floating: #1e1e2e;
+  --background-mobile-primary: #1a1b26;
+  --background-mobile-secondary: #16161e;
+  --background-modifier-hover: rgba(36, 40, 59, 0.6);
+  --background-modifier-active: rgba(36, 40, 59, 0.4);
+  --background-modifier-selected: rgba(36, 40, 59, 0.5);
+  --background-modifier-accent: rgba(30, 30, 41, 0.9);
+
+  /* ---- Background Mentioned ---- */
+  --background-mentioned: rgba(224, 175, 104, 0.06);
+  --background-mentioned-hover: rgba(224, 175, 104, 0.1);
+  --border-mentioned: rgba(224, 175, 104, 0.4);
+
+  /* ---- Custom Theme Color-Mix System (Visual Refresh) ---- */
+  --custom-theme-base-color: #1a1b26;
+  --custom-theme-base-color-hsl: 230 15% 13%;
+  --custom-theme-base-color-amount: 100%;
+  --custom-theme-text-color: #a9b1d6;
+  --custom-theme-text-color-amount: 50%;
+  --custom-theme-border-color-amount: 80%;
+
+  /* ---- Accent / Brand Color ---- */
+  --accent-color: #7aa2f7;
+  --brand-experiment: #7aa2f7;
+  --brand-experiment-100: #eef2fe;
+  --brand-experiment-130: #dde5fd;
+  --brand-experiment-160: #ccd8fc;
+  --brand-experiment-200: #bbcbfb;
+  --brand-experiment-230: #aabefa;
+  --brand-experiment-260: #99b0f9;
+  --brand-experiment-300: #8ba5f8;
+  --brand-experiment-330: #84a0f8;
+  --brand-experiment-360: #7d9bf7;
+  --brand-experiment-400: #7aa2f7;
+  --brand-experiment-430: #6b93ee;
+  --brand-experiment-460: #5c84e5;
+  --brand-experiment-500: #7aa2f7;
+  --brand-experiment-530: #6b93ee;
+  --brand-experiment-560: #5c84e5;
+  --brand-experiment-600: #4d75dc;
+  --brand-experiment-630: #3e66d3;
+  --brand-experiment-660: #3a5fca;
+  --brand-experiment-700: #2f54c1;
+  --brand-experiment-730: #2a4db8;
+  --brand-experiment-760: #2546af;
+  --brand-experiment-800: #1f3fa6;
+  --brand-experiment-830: #1a389d;
+  --brand-experiment-860: #153194;
+  --brand-experiment-900: #102a8b;
+  --brand-experiment-05a: rgba(122, 162, 247, 0.05);
+  --brand-experiment-10a: rgba(122, 162, 247, 0.1);
+  --brand-experiment-15a: rgba(122, 162, 247, 0.15);
+  --brand-experiment-20a: rgba(122, 162, 247, 0.2);
+  --brand-experiment-25a: rgba(122, 162, 247, 0.25);
+  --brand-experiment-30a: rgba(122, 162, 247, 0.3);
+  --brand-experiment-35a: rgba(122, 162, 247, 0.35);
+  --brand-experiment-40a: rgba(122, 162, 247, 0.4);
+  --brand-experiment-45a: rgba(122, 162, 247, 0.45);
+  --brand-experiment-50a: rgba(122, 162, 247, 0.5);
+  --brand-500: #7aa2f7;
+  --brand-560: #5c84e5;
+
+  /* ---- Status Colors ---- */
+  --status-positive: #9ece6a;
+  --status-warning: #e0af68;
+  --status-danger: #f7768e;
+  --status-positive-background: rgba(158, 206, 106, 0.15);
+  --status-warning-background: rgba(224, 175, 104, 0.15);
+  --status-danger-background: rgba(247, 118, 142, 0.15);
+
+  /* ---- Info Colors ---- */
+  --info-positive-background: rgba(158, 206, 106, 0.15);
+  --info-positive-foreground: #9ece6a;
+  --info-positive-text: #9ece6a;
+  --info-warning-background: rgba(224, 175, 104, 0.15);
+  --info-warning-foreground: #e0af68;
+  --info-warning-text: #e0af68;
+  --info-danger-background: rgba(247, 118, 142, 0.15);
+  --info-danger-foreground: #f7768e;
+  --info-danger-text: #f7768e;
+  --info-help-background: rgba(122, 162, 247, 0.15);
+  --info-help-foreground: #7aa2f7;
+  --info-help-text: #7aa2f7;
+
+  /* ---- Scrollbar ---- */
+  --scrollbar-thin-thumb: rgba(65, 72, 104, 0.5);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: rgba(65, 72, 104, 0.5);
+  --scrollbar-auto-thumb-hover: rgba(65, 72, 104, 0.7);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: var(--scrollbar-auto-thumb);
+  --scrollbar-auto-scrollbar-color-track: var(--scrollbar-auto-track);
+
+  /* ---- Channel Text Area ---- */
+  --channeltextarea-background: #1e1e2e;
+  --input-background: #1e1e2e;
+  --channel-text-area-placeholder: #565f89;
+
+  /* ---- Elevation / Shadows ---- */
+  --elevation-stroke: 0 0 0 1px rgba(4, 4, 6, 0.15);
+  --elevation-low: 0 1px 0 rgba(4, 4, 6, 0.2), 0 1.5px 0 rgba(6, 6, 8, 0.05), 0 2px 0 rgba(4, 4, 6, 0.05);
+  --elevation-medium: 0 4px 4px rgba(0, 0, 0, 0.16);
+  --elevation-high: 0 8px 16px rgba(0, 0, 0, 0.24);
+  --guild-header-text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+  --shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-high: 0 12px 24px 0 rgba(0, 0, 0, 0.24);
+  --shadow-medium: 0 4px 8px 0 rgba(0, 0, 0, 0.16);
+  --shadow-low: 0 1px 4px 0 rgba(0, 0, 0, 0.14);
+  --shadow-ledge: 0 2px 0 0 rgba(0, 0, 0, 0.05), 0 1.5px 0 0 rgba(0, 0, 0, 0.05), 0 1px 0 0 rgba(0, 0, 0, 0.16);
+
+  /* ---- Channels ---- */
+  --channels-default: #565f89;
+  --channel-icon: #565f89;
+
+  /* ---- Visual Refresh: Background Surfaces (Layered System) ---- */
+  --background-base-low: #1a1b26;
+  --background-base-lower: #16161e;
+  --background-base-lowest: #13131a;
+  --background-surface-high: #1e1e2e;
+  --background-surface-higher: #24283b;
+  --background-surface-highest: #292e42;
+  --app-frame-background: #13131a;
+  --app-frame-border: rgba(65, 72, 104, 0.12);
+
+  /* ---- Visual Refresh: Background Modifiers ---- */
+  --background-mod-muted: rgba(36, 40, 59, 0.3);
+  --background-mod-normal: rgba(36, 40, 59, 0.5);
+  --background-mod-strong: rgba(36, 40, 59, 0.7);
+  --background-mod-subtle: rgba(36, 40, 59, 0.2);
+  --background-scrim: rgba(0, 0, 0, 0.72);
+  --background-scrim-lightbox: rgba(0, 0, 0, 0.92);
+  --background-code: rgba(122, 162, 247, 0.08);
+  --background-code-addition: rgba(158, 206, 106, 0.12);
+  --background-code-deletion: rgba(247, 118, 142, 0.12);
+  --background-feedback-critical: rgba(247, 118, 142, 0.08);
+  --background-feedback-info: rgba(122, 162, 247, 0.08);
+  --background-feedback-positive: rgba(158, 206, 106, 0.08);
+  --background-feedback-warning: rgba(224, 175, 104, 0.08);
+  --background-feedback-notification: #f7768e;
+  --background-brand: #7aa2f7;
+
+  /* ---- Visual Refresh: Card / Surface Tokens ---- */
+  --bg-overlay-chat: rgba(26, 27, 38, 0.95);
+  --bg-surface-overlay: #1e1e2e;
+  --bg-surface-raised: #24283b;
+  --card-background-default: #1e1e2e;
+  --card-primary-pressed-bg: #24283b;
+  --card-secondary-bg: rgba(30, 30, 46, 0.5);
+  --card-secondary-pressed-bg: #24283b;
+
+  /* ---- Visual Refresh: Border Tokens ---- */
+  --border-faint: rgba(65, 72, 104, 0.2);
+  --border-muted: rgba(65, 72, 104, 0.16);
+  --border-subtle: rgba(65, 72, 104, 0.3);
+  --border-normal: rgba(65, 72, 104, 0.4);
+  --border-strong: rgba(65, 72, 104, 0.6);
+  --border-focus: #7aa2f7;
+
+  /* ---- Visual Refresh: Text Tokens ---- */
+  --text-primary: #c0caf5;
+  --text-secondary: #a9b1d6;
+  --text-tertiary: #565f89;
+  --text-brand: #7aa2f7;
+  --white: #c0caf5;
+
+  /* ---- Visual Refresh: Button Tokens ---- */
+  --button-filled-brand-background: #7aa2f7;
+  --button-filled-brand-background-hover: #6b93ee;
+  --button-filled-brand-text: #fff;
+  --button-outline-brand-background-hover: #7aa2f7;
+  --button-outline-brand-border-active: #5c84e5;
+  --button-outline-primary-text: #c0caf5;
+  --button-danger-background-disabled: #f7768e;
+
+  /* ---- Visual Refresh: Tab Bar ---- */
+  --tab-bar-background: transparent;
+
+  /* ---- Visual Refresh: Badge Tokens ---- */
+  --badge-background-brand: #7aa2f7;
+  --badge-background-default: rgba(65, 72, 104, 0.16);
+  --badge-notification-background: #f7768e;
+  --badge-text-brand: #13131a;
+  --badge-text-default: #c0caf5;
+
+  /* ---- Visual Refresh: Component Variables ---- */
+  --custom-channel-members-bg: #1a1b26;
+
+  /* ---- Deprecated / Misc ---- */
+  --deprecated-card-bg: rgba(22, 22, 30, 0.6);
+  --deprecated-card-editable-bg: rgba(22, 22, 30, 0.3);
+  --deprecated-store-bg: #1a1b26;
+  --deprecated-quickswitcher-input-background: #24283b;
+  --deprecated-quickswitcher-input-placeholder: rgba(169, 177, 214, 0.5);
+  --deprecated-text-input-bg: #1a1b26;
+  --deprecated-text-input-border: #24283b;
+  --deprecated-text-input-border-hover: #414868;
+  --deprecated-text-input-border-disabled: #16161e;
+  --deprecated-text-input-prefix: #a9b1d6;
+
+  /* ---- Folder ---- */
+  --folder-color: rgba(36, 40, 59, 0.8);
+  --folder-color-light: rgba(47, 51, 66, 0.8);
+
+  /* ---- Modal / Surface ---- */
+  --modal-background: #1a1b26;
+  --modal-footer-background: #16161e;
+}
+
+/* ====================================================================
+   SECTION 2: General & Global Styles
+   ==================================================================== */
+
+/* Selection */
+.theme-dark ::selection {
+  background-color: rgba(122, 162, 247, 0.25);
+  color: #c0caf5;
+}
+
+/* Placeholder text */
+::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Focus rings */
+*:focus-visible {
+  outline-color: var(--brand-experiment) !important;
+}
+
+/* ====================================================================
+   SECTION 3: Title Bar / Window Controls
+   ==================================================================== */
+
+/* Windows Title Bar */
+.bar_c38106 {
+  z-index: 1;
+  background-color: #13131a;
+}
+
+/* Title bar text */
+.title_c38106 {
+  color: var(--text-muted);
+}
+
+/* Back/Forward buttons */
+.backForwardButtons__63abb .button__63abb {
+  color: var(--interactive-normal);
+}
+.backForwardButtons__63abb .button__63abb:hover {
+  color: var(--interactive-hover);
+}
+.backForwardButtons__63abb .disabled__63abb {
+  color: var(--interactive-muted) !important;
+}
+
+/* ====================================================================
+   SECTION 4: Server / Guild List Sidebar
+   ==================================================================== */
+
+/* Server list wrapper */
+.wrapper_ef3116,
+.guilds__5e434 {
+  background-color: #13131a;
+}
+
+/* Scroller background */
+.scroller_ef3116 {
+  background-color: #13131a;
+}
+
+/* Server folder backgrounds */
+.folderGroupBackground__48112 {
+  background-color: var(--folder-color) !important;
+}
+.folderButton__48112 {
+  background-color: transparent;
+}
+.folderButtonInner__48112 {
+  background-color: var(--folder-color) !important;
+}
+.folderButton__48112:hover .folderButtonInner__48112 {
+  background-color: var(--folder-color-light) !important;
+}
+
+/* Folder icon color override */
+.folderIcon__48112 svg {
+  color: var(--accent-color) !important;
+}
+
+/* Folder preview guild icons */
+.folderPreviewGuildIcon__48112 {
+  border-radius: 50%;
+}
+
+/* Notification badge */
+.numberBadge_df8943 {
+  background-color: #f7768e !important;
+}
+
+/* Unread pill on servers */
+.item__58105 {
+  background-color: #c0caf5;
+}
+
+/* Add server / Discover button */
+.circleIconButton__5bc7e {
+  color: #9ece6a !important;
+  background-color: transparent !important;
+}
+.circleIconButton__5bc7e:hover {
+  color: #fff !important;
+  background-color: #9ece6a !important;
+}
+
+/* Discover icon variant */
+.discoveryIcon_ef3116 {
+  color: #9ece6a !important;
+}
+.discoveryIcon_ef3116:hover {
+  color: #fff !important;
+}
+
+/* Home icon (DMs) */
+[data-list-item-id*="guildsnav___home"] .childWrapper__6e9f8 {
+  background-color: var(--brand-experiment);
+  color: #fff;
+}
+
+/* Selected guild icon */
+.selected__6e9f8 .icon__6e9f8 {
+  border-radius: 33%;
+}
+
+/* Guild list item badge */
+.iconBadge__650eb {
+  background-color: var(--accent-color);
+}
+
+/* Guild separator */
+.guildSeparator__252b6 {
+  background-color: #24283b;
+}
+
+/* ====================================================================
+   SECTION 5: Channel Sidebar
+   ==================================================================== */
+
+/* Channel sidebar background */
+.sidebar__5e434 {
+  background-color: #16161e !important;
+}
+
+/* Channel list container (nav) */
+.container__2637a {
+  background-color: #16161e !important;
+}
+
+/* Channel List Header / Guild Header */
+.container_f37cb1 {
+  background-color: #16161e;
+}
+/* Banner variant: expand to show full banner image */
+.container_f37cb1.hasBanner_f37cb1 {
+  background-color: transparent !important;
+  height: 130px !important;
+}
+.header_f37cb1 {
+  background-color: transparent;
+}
+
+/* Guild header name */
+.name_f37cb1 {
+  color: var(--header-primary);
+}
+
+/* Guild dropdown hover */
+.guildDropdown_f37cb1:hover {
+  background-color: rgba(36, 40, 59, 0.4);
+}
+
+/* Guild header dropdown arrow */
+.headerChildren_f37cb1 svg {
+  color: var(--text-muted);
+}
+
+/* Guild banner image and container */
+.bannerImage_f37cb1 {
+  border-radius: 0;
+}
+.bannerImg_f37cb1 {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Animated container wrapping the banner — must be transparent */
+.animatedContainer_f37cb1 {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Hide ellipse overlays that sit ON TOP of the banner image.
+   Without this, they create an opaque wall covering the art. */
+.headerEllipseBackdrop_f37cb1,
+.headerEllipseForeground_f37cb1,
+.headerGlass_f37cb1 {
+  display: none !important;
+}
+
+/* Invite button in header */
+.inviteButton_f37cb1 {
+  color: var(--interactive-normal);
+}
+.inviteButton_f37cb1:hover {
+  color: var(--interactive-hover);
+}
+
+/* Space below banner before channels */
+.container__6e9be {
+  background-color: #16161e;
+}
+
+/* Channel wrapper */
+.wrapper__2ea32 {
+  border-radius: 4px;
+}
+
+/* Channel icon colors on hover/selected */
+.wrapper__2ea32:hover .icon__2ea32 {
+  color: #c0caf5;
+}
+.wrapper__2ea32 .icon__2ea32 {
+  color: var(--channels-default);
+}
+
+/* Channel name */
+.name__2ea32 {
+  color: whitesmoke;
+}
+
+/* Channel link hover */
+.link__2ea32:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+/* Channel action icons */
+.actionIcon_c69b6d {
+  color: var(--interactive-normal);
+}
+.actionIcon_c69b6d:hover {
+  color: var(--interactive-hover);
+}
+
+/* Category headers */
+.containerDefault__29444 {
+  padding-top: 16px;
+}
+.wrapper__29444 {
+  color: var(--channels-default);
+}
+.wrapper__29444:hover {
+  color: var(--text-muted);
+}
+.name__29444 {
+  color: inherit;
+}
+
+/* Voice channel subtitle */
+.subtitle__2ea32 {
+  color: var(--brand-experiment) !important;
+}
+
+/* Locked channel mode */
+.modeLocked__2ea32 {
+  opacity: 0.6;
+}
+
+/* Channel scroller */
+/* .scroller__629e4 {
+  background-color: #16161e;
+} */
+
+/* Section divider in channel list */
+.sectionDivider__629e4 {
+  border-color: rgba(65, 72, 104, 0.2);
+}
+
+/* Boost progress bar in channel list */
+.container__0d0f9 {
+  background-color: #1e1e2e;
+}
+.progress__0d0f9 {
+  background-color: var(--accent-color);
+}
+.text__0d0f9 {
+  color: var(--text-muted);
+}
+
+/* ====================================================================
+   SECTION 6: User Area / Bottom Panel
+   ==================================================================== */
+
+/* User panel at bottom */
+.panels__5e434,
+.panel__5dec7 {
+  background-color: #13131a !important;
+}
+
+/* Sidebar list */
+.sidebarListRounded__5e434 {
+  background-color: #16161e;
+}
+
+/* ====================================================================
+   SECTION 7: Chat Area
+   ==================================================================== */
+
+/* Main chat content */
+.page__5e434,
+.prompt__5d7c9,
+.pageBody__5d7c9,
+.header__0b563,
+.themed__9293f,
+.chatContent_f75fb0,
+.pageBody__41ed7,
+.browser__41ed7,
+.scroller__5d7c9,
+.chat_f75fb0,
+.container__0b563,
+.content_f75fb0 {
+  background-color: #1d1e2b;
+}
+
+/* Messages wrapper */
+.messagesWrapper__36d07 {
+  background-color: #1a1b26;
+}
+
+/* Chat text area */
+.channelTextArea_f75fb0 {
+  background-color: #1a1b26;
+}
+
+/* Chat text area inner container */
+.scrollableContainer_d0696b {
+  border-radius: 8px;
+  background-color: #1e1e2e;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+.scrollableContainer_d0696b:hover,
+.scrollableContainer_d0696b:focus-within {
+  border-color: var(--accent-color);
+}
+
+/* Chat box buttons (gift, gif, sticker, emoji) hide on idle */
+.buttons_d0696b {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.channelTextArea_a7d72e:hover .buttons_d0696b {
+  opacity: 1;
+}
+
+/* Placeholder text in chat */
+.placeholder_a552a6 {
+  color: var(--text-muted) !important;
+}
+
+/* Mention button in chat */
+.mentionButton_b11c5e {
+  color: var(--accent-color);
+}
+
+/* Empty channel icon */
+.emptyChannelIcon_c2668b {
+  background-color: #24283b;
+}
+
+/* Chat form bottom border */
+.form_f75fb0::before {
+  display: none;
+}
+
+/* ====================================================================
+   SECTION 8: Messages
+   ==================================================================== */
+
+/* Blockquotes */
+.blockquoteContainer_d6076c {
+  padding: 2px 0;
+}
+.blockquoteContainer_d6076c blockquote {
+  background-color: rgba(22, 22, 30, 0.6);
+  border: 1px solid rgba(22, 22, 30, 0.6);
+  color: var(--text-normal);
+  border-radius: 0 4px 4px 0;
+  padding: 4px 11px;
+}
+.blockquoteContainer_d6076c > .blockquoteDivider_d6076c {
+  background-color: var(--accent-color);
+  border-radius: 4px 0 0 4px;
+}
+
+/* Inline code */
+.inlineCode_f48f50 {
+  background-color: rgba(36, 40, 59, 0.7);
+  color: #e0af68;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+}
+
+/* Reply text */
+.repliedMessage_ec86aa .repliedTextPreview_ec86aa {
+  color: var(--text-normal);
+  opacity: 0.64;
+}
+.repliedMessage_ec86aa .repliedTextPreview_ec86aa:hover {
+  opacity: 1;
+}
+
+/* Embeds */
+.embedWrapper_b558d0.embedFull_ad0b71 {
+  border-radius: 4px;
+  border-left: 4px solid var(--accent-color);
+  background-color: rgba(22, 22, 30, 0.6);
+}
+
+/* Mentioned messages */
+.mentioned_d5deea {
+  background-color: var(--background-mentioned) !important;
+}
+.mentioned_d5deea:hover {
+  background-color: var(--background-mentioned-hover) !important;
+}
+.replying_d5deea::before,
+.mentioned_d5deea::before {
+  background-color: #e0af68;
+}
+
+/* Message reactions */
+.reaction__23977 {
+  background-color: rgba(36, 40, 59, 0.4);
+  border: 1px solid rgba(65, 72, 104, 0.3);
+  border-radius: 8px;
+}
+.reaction__23977:hover {
+  background-color: rgba(36, 40, 59, 0.7);
+  border-color: var(--accent-color);
+}
+.reaction__23977.reactionMe__23977 {
+  background-color: rgba(122, 162, 247, 0.15);
+  border-color: rgba(122, 162, 247, 0.5);
+}
+
+/* Quick action buttons on messages */
+.wrapper_ef319f {
+  background-color: #1e1e2e;
+  box-shadow: 0 0 0 1px rgba(65, 72, 104, 0.3);
+}
+
+/* Thread spine */
+.hasThread_ec86aa:after {
+  border-left: 2px solid var(--interactive-normal) !important;
+  border-bottom: 2px solid var(--interactive-normal) !important;
+}
+
+/* Reply bar */
+.replyBar__841c8,
+.threadSuggestionBar__841c8 {
+  background-color: #1e1e2e;
+}
+
+/* Audio wrapper for voice messages */
+.wrapperAudio_f316dd {
+  width: auto !important;
+  min-width: 400px;
+  background-color: rgba(22, 22, 30, 0.6);
+}
+
+/* File attachments */
+.file__0ccae,
+.fileWrapper__0ccae {
+  background-color: rgba(22, 22, 30, 0.6) !important;
+  border: 1px solid rgba(65, 72, 104, 0.3);
+  border-radius: 8px;
+}
+
+/* Polls */
+.pollContainer_b558d0 {
+  background-color: #1e1e2e !important;
+}
+.answerInner_cf2c85 {
+  background-color: #1a1b26 !important;
+}
+
+/* ====================================================================
+   SECTION 9: Jump to Present & New Messages Bars
+   ==================================================================== */
+
+.newMessagesBar_cf58b5,
+.newMessagesBar__0f481 {
+  background-color: var(--accent-color);
+  border-radius: 50px;
+  margin-top: 5px;
+  opacity: 0.95;
+}
+.jumpToPresentBar_cf58b5,
+.jumpToPresentBar_cf58b5:active {
+  margin-bottom: 13px;
+  border-radius: 20px;
+  padding: 0;
+}
+
+/* ====================================================================
+   SECTION 10: Top Header Bar (Channel header above chat)
+   ==================================================================== */
+
+/* Upper container — confirmed from live DOM as .upperContainer__9293f */
+.upperContainer__9293f {
+  background-color: #1a1b26 !important;
+}
+
+/* Toolbar — right side icons area */
+.toolbar__9293f {
+  background-color: transparent;
+  color: var(--interactive-normal);
+}
+
+/* Toolbar icon wrappers */
+.iconWrapper__9293f {
+  color: var(--interactive-normal);
+}
+.iconWrapper__9293f:hover {
+  color: var(--interactive-hover);
+}
+
+/* Legacy header container selectors (fallback) */
+.container_e44302,
+.container_e44302.themed_e44302 {
+  background-color: #1a1b26 !important;
+}
+.toolbar_e44302 {
+  background-color: transparent;
+}
+.children_e44302 {
+  background-color: transparent;
+  color: var(--header-primary);
+}
+.children_e44302:after {
+  background: linear-gradient(90deg, transparent 0, #1a1b26) !important;
+}
+
+/* Title/channel name in header */
+.title_edbb22 {
+  color: var(--header-primary);
+}
+
+/* Section container (wraps header + chat) */
+.section_edbb22 {
+  background-color: #1a1b26;
+}
+
+/* Subtitle container */
+.subtitleContainer_f75fb0 {
+  background-color: #1a1b26;
+}
+
+/* Inbox button */
+.clickable_c99c29 {
+  color: var(--interactive-normal);
+}
+.clickable_c99c29:hover {
+  color: var(--interactive-hover);
+}
+
+/* Search bar in header */
+.search_ff5f90 {
+  background-color: #13131a;
+  border-radius: 4px;
+}
+.searchBar_ff5f90 {
+  background-color: #13131a;
+}
+
+/* Forum header */
+.forumOrHome_ff5f90 {
+  --__header-bar-background: #1a1b26 !important;
+}
+
+/* ====================================================================
+   SECTION 11: Member List
+   ==================================================================== */
+
+.members_c8ffbb,
+.container_c8ffbb {
+  background-color: #1a1b26;
+}
+
+/* Member list hover */
+.member_c8ffbb:hover,
+.member__5d473:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+/* Member list group header */
+.membersGroup_c8ffbb {
+  color: #565f89;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* FIX: Non-role member names — confirmed classes from live DOM:
+   .member__5d473 .username__5d473 for the name
+   .member__5d473 .subText__91a9d for the status
+   .member__5d473 .container__91a9d for the member item wrapper */
+
+/* Force username color for members without custom role colors */
+.username__5d473 {
+  color: #c0caf5 !important;
+}
+.member__5d473 .nameAndDecorators_c8ffbb,
+.member_c8ffbb .nameAndDecorators_c8ffbb {
+  color: #c0caf5 !important;
+}
+
+/* Member sub-text (status, activity, custom status) */
+.subText__91a9d {
+  color: var(--text-muted) !important;
+}
+
+/* Member item clickable container */
+.container__91a9d {
+  border-radius: 6px;
+}
+.container__91a9d.clickable__91a9d:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+/* Legacy member selectors */
+.member_c8ffbb [class*="username"] {
+  color: #c0caf5 !important;
+}
+.member_c8ffbb [class*="activity"],
+.member_c8ffbb [class*="content"] {
+  color: var(--text-muted) !important;
+}
+
+/* ====================================================================
+   SECTION 12: Popouts & Modals
+   ==================================================================== */
+
+/* User popouts */
+.userPopoutOuter-3AVBmJ,
+div[class*="userPopout"],
+.userProfileModalInner-3fh3QA,
+[class*="userProfileInner"] {
+  background-color: #16161e !important;
+}
+
+.rolePill-2IJ1vo {
+  background-color: var(--profile-role-pill-background-color);
+  border: 0px solid;
+}
+
+/* Search popouts */
+.container_eedf95 {
+  background-color: #16161e !important;
+  border-radius: 10px !important;
+  box-shadow: var(--elevation-high) !important;
+}
+.option_b0286e::after {
+  display: none !important;
+}
+.option_b0286e.selected-rZcOL-,
+.input_f4e139,
+.focused_eedf95 {
+  background-color: #1e1e2e !important;
+}
+.searchAnswer_b0fa94,
+.searchFilter_b0fa94 {
+  background-color: #1a1b26 !important;
+  color: var(--header-primary) !important;
+}
+.searchOption_b0286e .filter_b0286e,
+.option_b0286e:not([group="SEARCH_OPTIONS"]) .answer_b0286e,
+.option_b0286e .nonText_b0286e,
+.queryContainer_eedf95 strong,
+.option_b0286e strong {
+  color: var(--text-normal) !important;
+}
+.option_b0286e .filter_b0286e,
+.searchOption_b0286e .answer_b0286e {
+  color: var(--text-muted) !important;
+}
+.resultsGroup_b0286e .header_b0286e,
+.resultsGroup_b0286e .plusIcon_b0286e,
+.resultsGroup_b0286e .searchClearHistory_b0286e {
+  color: var(--channels-default) !important;
+}
+
+/* Emoji / Autocomplete Popouts */
+.autocompleteInner_f23da8,
+.autocompleteInner_bea0d0 {
+  background-color: #16161e !important;
+}
+.selected-3H3-RC {
+  background-color: #1e1e2e !important;
+}
+
+/* Slash Command Popouts */
+.categoryHeader_fe2299 {
+  background-color: #16161e !important;
+}
+.option_bea3ee {
+  background-color: #1a1b26 !important;
+}
+
+/* Context Menus */
+.menu_c1e9c4 {
+  background-color: #16161e !important;
+}
+.colorDefault_c1e9c4.focused_c1e9c4 {
+  background-color: rgba(122, 162, 247, 0.15) !important;
+}
+.scroller_c1e9c4 {
+  background-color: #16161e;
+}
+
+/* Generic modals */
+.root_f9a4c9 {
+  background-color: #1a1b26 !important;
+  box-shadow: var(--elevation-high);
+}
+.modal_ec75c1 {
+  background-color: #1a1b26 !important;
+}
+.modalContent_e44912 {
+  background-color: #1a1b26 !important;
+}
+
+/* Upload modal */
+.uploadModal_b78547 {
+  background-color: #1a1b26 !important;
+}
+.uploadModal_b78547 .footer_b78547 {
+  background-color: #16161e !important;
+}
+
+/* Quick switcher */
+.quickswitcher_ac6cb0 {
+  background-color: #1a1b26 !important;
+  border: 1px solid #24283b;
+}
+.input_ac6cb0 {
+  background-color: #1e1e2e !important;
+}
+
+/* Keyboard shortcuts modal */
+.keyboardShortcutsModal_f061f6 {
+  background-color: #1a1b26 !important;
+}
+
+/* Tooltips */
+.tooltipPrimary-3qLMbS,
+.tooltipContent_c36707 {
+  background-color: #13131a !important;
+}
+.tooltipPrimary-3qLMbS .tooltipPointer-3L49xb {
+  border-top-color: #13131a !important;
+}
+
+/* Bot Tags */
+.botTagRegular_a02df3,
+.botTagRegular_c89c9a {
+  background: var(--accent-color) !important;
+  color: #fff !important;
+}
+
+/* ====================================================================
+   SECTION 13: Calendar / Date Picker
+   ==================================================================== */
+
+.calendarPicker__47c85 .react-datepicker,
+.calendarPicker_d27f17 .react-datepicker {
+  background-color: #16161e !important;
+}
+.calendarPicker__47c85 .react-datepicker__header,
+.calendarPicker_d27f17 .react-datepicker__header {
+  background-color: #13131a !important;
+}
+.calendarPicker__47c85 .react-datepicker__current-month,
+.calendarPicker__47c85 .react-datepicker__day-name,
+.calendarPicker_d27f17 .react-datepicker__current-month,
+.calendarPicker_d27f17 .react-datepicker__day-name {
+  color: var(--text-normal) !important;
+}
+.calendarPicker__47c85 .react-datepicker__day,
+.calendarPicker_d27f17 .react-datepicker__day {
+  border-top: 1px solid rgba(65, 72, 104, 0.3) !important;
+  border-left: 1px solid rgba(65, 72, 104, 0.3) !important;
+  color: var(--text-normal) !important;
+}
+.calendarPicker__47c85 .react-datepicker__day--disabled,
+.calendarPicker__47c85 .react-datepicker__day--outside-month,
+.calendarPicker_d27f17 .react-datepicker__day--disabled,
+.calendarPicker_d27f17 .react-datepicker__day--outside-month {
+  background-color: #13131a !important;
+  color: var(--text-muted) !important;
+}
+.calendarPicker__47c85 .react-datepicker__day:hover,
+.calendarPicker_d27f17 .react-datepicker__day:hover {
+  background-color: rgba(122, 162, 247, 0.2) !important;
+}
+.calendarPicker__47c85 .react-datepicker__day--selected,
+.calendarPicker_d27f17 .react-datepicker__day--selected {
+  background-color: var(--accent-color) !important;
+  color: #fff !important;
+}
+
+/* ====================================================================
+   SECTION 14: Settings Pages
+   ==================================================================== */
+
+/* Settings sidebar & content */
+.standardSidebarView__23e6b {
+  background-color: #1a1b26;
+}
+.sidebarRegion__23e6b {
+  background-color: #16161e;
+}
+.contentRegion__23e6b {
+  background-color: #1a1b26;
+}
+
+/* Settings close button */
+.closeButton_df5532 {
+  border-color: #414868;
+}
+.closeButton_df5532:hover {
+  background-color: rgba(65, 72, 104, 0.3);
+}
+.keybind_df5532 {
+  color: #565f89;
+}
+
+/* Account profile card */
+.accountProfileCard_b69b77,
+.accountProfileCard__1fed1 {
+  background-color: #16161e;
+}
+
+/* Game activity */
+.notDetected_fd966d {
+  background-color: #16161e !important;
+}
+.addGamePopout_fd966d {
+  background-color: #1e1e2e !important;
+  box-shadow: none !important;
+}
+.game_fd966d {
+  box-shadow: 0 1px 0 0 #24283b !important;
+}
+.gameName_fd966d {
+  color: var(--header-primary) !important;
+}
+.lastPlayed_fd966d,
+.nowPlayingAdd_fd966d,
+.overlayStatusText__668e1 {
+  color: var(--header-secondary) !important;
+}
+
+/* Server Settings */
+.default_a467ac,
+.headerExpanded_eebd33 {
+  background-color: #16161e !important;
+}
+.container__33507 {
+  background-color: #1e1e2e;
+}
+.auditLog_eebd33 {
+  border-color: #24283b !important;
+}
+.changeDetails_eebd33 {
+  background-color: #1e1e2e !important;
+}
+.headerDefault_eebd33,
+.headerClickable_eebd33 {
+  background-color: #1e1e2e !important;
+}
+
+/* Elevation containers */
+.elevationHigh__08882 {
+  background-color: #16161e !important;
+}
+
+/* Boost tiers */
+.tierBody_da77bd,
+.tierInProgress_a4fd01 {
+  background-color: #1e1e2e !important;
+}
+.tierHeaderContent_da77bd {
+  background: #16161e;
+}
+.background_a4fd01 {
+  color: #1e1e2e !important;
+}
+
+/* Gem / Premium indicator */
+.gemIndicatorContainer_b03ca0 {
+  background-color: #1a1b26 !important;
+}
+
+/* Premium tab */
+.premiumTab_c10c74[aria-selected="true"] {
+  color: #fff !important;
+  background-color: #bb9af7 !important;
+}
+
+/* Buttons in settings */
+.button_adcaac.buttonColor_adcaac.buttonActive_adcaac {
+  color: #fff !important;
+}
+.colorable_ef18ee.primaryDark_ef18ee.active_ef18ee,
+.colorable_ef18ee.primaryDark_ef18ee:hover {
+  background: #1e1e2e !important;
+}
+.colorable_ef18ee.primaryDark_ef18ee {
+  background: #1a1b26;
+}
+
+/* Keybind shortcut boxes */
+.keybindShortcut-3zF1P9 span,
+.dim-2Uxgxb span {
+  background-color: #16161e !important;
+  box-shadow: inset 0 -4px 0 #1e1e2e !important;
+  color: #a9b1d6;
+}
+
+/* Status-colored buttons */
+.lookFilled-yCfaCM.colorYellow-Pgtmch {
+  color: #fff !important;
+  background-color: #e0af68 !important;
+}
+.lookFilled-yCfaCM.colorGreen-3y-Z79 {
+  color: #fff !important;
+  background-color: #9ece6a !important;
+}
+.lookFilled-yCfaCM.colorRed-rQXKgM {
+  color: #fff !important;
+  background-color: #f7768e !important;
+}
+
+/* Dropdown menus */
+.lookFilled-1GseHa.select-1Ia3hD {
+  background-color: #1e1e2e;
+  border-color: #24283b;
+}
+
+/* ====================================================================
+   SECTION 15: Reaction / Pin / Payment Modals
+   ==================================================================== */
+
+/* Reaction modal */
+.reactors_f2bfbb {
+  background-color: #1a1b26 !important;
+}
+.reactorDefault_f2bfbb {
+  box-shadow: inset 0 -1px 0 rgba(65, 72, 104, 0.3) !important;
+}
+.scroller_f2bfbb {
+  background: #1e1e2e !important;
+}
+.reactionSelected_f2bfbb {
+  background-color: rgba(122, 162, 247, 0.15) !important;
+}
+
+/* Pin modal */
+.message_ddcc45 {
+  background-color: #1e1e2e !important;
+  box-shadow: none !important;
+  border-radius: 10px;
+}
+
+/* Payment modal */
+.paymentPane_f66684 {
+  background-color: #13131a !important;
+}
+.bottomDivider_f66684 {
+  border-bottom-color: #24283b !important;
+}
+.paginator_f66684,
+.payment_a28a08,
+.codeRedemptionRedirect_cb70f4 {
+  background-color: #1e1e2e !important;
+  border-color: #24283b !important;
+}
+.expandedInfo_a28a08 {
+  background-color: #1a1b26 !important;
+}
+.footer_f82cc7 {
+  background-color: #16161e !important;
+}
+
+/* ====================================================================
+   SECTION 16: Voice / Video Call
+   ==================================================================== */
+
+.callContainer_d880dc {
+  background-color: #13131a !important;
+}
+.tile_dc5fc4 {
+  background-color: #1e1e2e;
+  border-radius: 8px;
+}
+.header_e5cc00 {
+  color: var(--text-normal);
+}
+.button_e5cc00 {
+  color: #fff;
+  background-color: var(--accent-color);
+}
+
+/* ====================================================================
+   SECTION 17: Forum Channels
+   ==================================================================== */
+
+.grid_a6d69a,
+.list_a6d69a,
+.auto_eed6a8 {
+  background-color: #1a1b26 !important;
+}
+.container_d331f1 {
+  background-color: #16161e !important;
+}
+.mainCard_a6d69a {
+  background-color: #1e1e2e !important;
+  border: 1px solid rgba(65, 72, 104, 0.2);
+  border-radius: 8px;
+}
+
+/* ====================================================================
+   SECTION 18: Friend List / Home
+   ==================================================================== */
+
+/* Friends page content */
+.pageWrapper_a3a4ce,
+.container_c2739c {
+  background-color: #1a1b26 !important;
+}
+
+/* Friend list items */
+.friendSelected_ebf869 {
+  background-color: #16161e !important;
+}
+.outer_c0f6a6.interactive_c0f6a6:hover {
+  background-color: #16161e !important;
+}
+.inset_c0f6a6,
+.separator_cd82a7 {
+  background-color: #1e1e2e !important;
+}
+
+/* Home channel cards */
+.background_c54132 {
+  background-color: #1a1b26 !important;
+}
+.interactiveCard_d92364,
+.containerCard__95c7a {
+  background-color: #1e1e2e;
+  border: 1px solid rgba(65, 72, 104, 0.2);
+}
+.scrollIcon__0a383 {
+  background-color: #24283b;
+}
+
+/* ====================================================================
+   SECTION 19: Search Results
+   ==================================================================== */
+
+.searchResultsWrap_a9e706 {
+  background-color: #16161e;
+}
+.searchResultMessage-30QnSN.hit-1CXhXT {
+  background-color: #1e1e2e;
+}
+.searchHeader_a9e706 {
+  background-color: #13131a;
+}
+
+/* ====================================================================
+   SECTION 20: Inbox / Mentions Popout
+   ==================================================================== */
+
+.messagesPopoutWrap_e8b59c {
+  background-color: #16161e;
+}
+.messageGroupWrapper_e8b59c {
+  background-color: #1a1b26;
+  border: 1px solid rgba(65, 72, 104, 0.2);
+  border-radius: 8px;
+}
+
+/* ====================================================================
+   SECTION 21: Nitro / Shop
+   ==================================================================== */
+
+.perksModal-CLcR1c {
+  background-color: #1a1b26 !important;
+}
+.tile_ab47a1 {
+  background-color: #1e1e2e !important;
+}
+
+/* ====================================================================
+   SECTION 22: SVG Color Fixes
+   ==================================================================== */
+
+svg[fill="hsl(139, calc(var(--saturation-factor, 1) * 47.3%), 43.9%)"] {
+  fill: #9ece6a;
+}
+svg[fill="hsl(38, calc(var(--saturation-factor, 1) * 95.7%), 54.1%)"] {
+  fill: #e0af68;
+}
+svg[fill="hsl(359, calc(var(--saturation-factor, 1) * 82.6%), 59.4%)"] {
+  fill: #f7768e;
+}
+
+/* ====================================================================
+   SECTION 23: Emoji / GIF / Sticker Picker
+   ==================================================================== */
+
+.contentWrapper__08434 {
+  background-color: #16161e;
+}
+.header_ab6641 {
+  background-color: #16161e;
+}
+.categoryList__08434 {
+  background-color: #13131a;
+}
+.wrapper__44df5 {
+  background-color: #16161e;
+}
+.inspector_aeaaeb {
+  background-color: #13131a;
+}
+
+/* ====================================================================
+   SECTION 24: Code Blocks / Syntax Highlighting (Tokyo Night)
+   ==================================================================== */
+
+:root {
+  /* Code block base */
+  --code-background: #1e1e2e;
+  --code-foreground: #a9b1d6;
+
+  /* Tokyo Night HLJS Colors */
+  --hljs-color-1: #f7768e;
+  --hljs-color-2: #ff9e64;
+  --hljs-color-3: #e0af68;
+  --hljs-color-4: #9ece6a;
+  --hljs-color-5: #73daca;
+  --hljs-color-6: #b4f9f8;
+  --hljs-color-7: #2ac3de;
+  --hljs-color-8: #7dcfff;
+  --hljs-color-9: #7aa2f7;
+  --hljs-color-10: #bb9af7;
+  --hljs-color-11: #c0caf5;
+}
+
+/* Code block container */
+#app-mount .hljs,
+.codeBlockSyntax__4bf33,
+.codeBlock_f48f50 {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', var(--font-code), monospace;
+  background: #1e1e2e !important;
+  color: #a9b1d6;
+  padding: 14px 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(65, 72, 104, 0.3);
+}
+
+#app-mount .codeLine-3a3dbd {
+  color: #a9b1d6;
+}
+
+/* Comments */
+#app-mount .hljs-comment {
+  color: #565f89;
+  font-style: italic;
+}
+
+/* Strings */
+#app-mount .hljs-string,
+#app-mount .hljs-meta-string {
+  color: #9ece6a;
+}
+
+/* Numbers, Booleans, Constants */
+#app-mount .hljs-number,
+#app-mount .hljs-literal {
+  color: #ff9e64;
+}
+
+/* Keywords, Control Flow */
+#app-mount :not(.hljs-function) > .hljs-keyword {
+  color: #bb9af7;
+  font-style: italic;
+}
+
+/* Function names */
+#app-mount .hljs-title,
+#app-mount .hljs-section {
+  color: #7aa2f7;
+}
+
+/* Function keyword */
+#app-mount .hljs-function .hljs-keyword {
+  color: #bb9af7;
+}
+
+/* Function parameters */
+#app-mount .hljs-params {
+  color: #e0af68;
+}
+
+/* Types */
+#app-mount .hljs-type {
+  color: #bb9af7;
+}
+
+/* Variables */
+#app-mount .hljs-variable {
+  color: #c0caf5;
+}
+
+/* Attributes */
+#app-mount .hljs-attribute,
+#app-mount .hljs-selector-attr,
+#app-mount .hljs-selector-pseudo {
+  color: #2ac3de;
+}
+
+/* Object properties */
+#app-mount .hljs-nomarkup,
+#app-mount .hljs-meta {
+  color: #7dcfff;
+}
+
+/* HTML Tag names */
+#app-mount .hljs-name,
+#app-mount .hljs-selector-tag {
+  color: #9ece6a;
+}
+
+/* CSS class & ID selectors */
+#app-mount .hljs-selector-class,
+#app-mount .hljs-selector-id {
+  color: #7aa2f7;
+}
+
+/* Object keys, links */
+#app-mount .hljs-link {
+  color: #73daca;
+}
+
+/* Regex */
+#app-mount .hljs-regexp {
+  color: #b4f9f8;
+}
+
+/* Symbols, additions */
+#app-mount .hljs-symbol,
+#app-mount .hljs-addition {
+  color: #f7768e;
+}
+
+/* Deletions */
+#app-mount .hljs-deletion {
+  color: #73daca;
+}
+
+/* Operators */
+#app-mount .hljs-operator {
+  color: #bb9af7;
+}
+
+/* Punctuation */
+#app-mount .hljs-punctuation {
+  color: #a9b1d6;
+}
+
+/* Built-in */
+#app-mount .hljs-built_in {
+  color: #e0af68;
+}
+
+/* Template variables */
+#app-mount .hljs-template-variable {
+  color: #c0caf5;
+}
+
+/* HTML tag */
+#app-mount .hljs-tag {
+  color: #2ac3de;
+}
+#app-mount .hljs-tag .hljs-name {
+  color: #bb9af7;
+}
+#app-mount .hljs-tag .hljs-attr {
+  color: #73daca;
+}
+
+/* Attrs & Doc tags */
+#app-mount .hljs-attr {
+  color: #ff9e64;
+}
+#app-mount .hljs-comment .hljs-doctag {
+  color: #565f89;
+}
+
+/* Nested contexts */
+#app-mount .hljs-string .hljs-subst {
+  color: #73daca;
+}
+#app-mount .hljs-string .hljs-template-variable {
+  color: #ff9e64;
+}
+#app-mount .hljs-function .hljs-title {
+  color: #7aa2f7;
+}
+#app-mount .hljs-function .hljs-params {
+  color: #e0af68;
+}
+#app-mount .hljs-class .hljs-keyword {
+  color: #b4f9f8;
+}
+#app-mount .hljs-class .hljs-title {
+  color: #2ac3de;
+}
+#app-mount .hljs-bullet {
+  color: #bb9af7;
+}
+
+/* Language-specific overrides */
+#app-mount .hs .hljs-type {
+  color: #2ac3de;
+}
+#app-mount .lua .hljs-built_in {
+  color: #2ac3de;
+}
+#app-mount .c .hljs-keyword {
+  color: #2ac3de;
+}
+#app-mount .c .hljs-built_in {
+  color: #7aa2f7;
+}
+#app-mount .c > .hljs-keyword {
+  color: #bb9af7;
+}
+#app-mount .css .hljs-built_in {
+  color: #73daca;
+}
+#app-mount .rust .hljs-built_in {
+  color: #2ac3de;
+}
+#app-mount .php .hljs-variable {
+  color: #bb9af7;
+}
+
+/* Diff syntax */
+#app-mount .hljs .hljs-addition {
+  background-color: rgba(158, 206, 106, 0.1);
+  color: #9ece6a;
+}
+#app-mount .hljs .hljs-deletion {
+  background-color: rgba(247, 118, 142, 0.1);
+  color: #f7768e;
+}
+
+/* ====================================================================
+   SECTION 25: Markdown Text Styling
+   ==================================================================== */
+
+/* Markdown links */
+.markup__75297 a,
+.wrapper_cdf8a9 {
+  color: var(--accent-color) !important;
+}
+.markup__75297 a:hover,
+.wrapper_cdf8a9:hover {
+  color: #9aa5ce !important;
+}
+
+/* Markdown headings in messages */
+.heading-lg-semibold__75297,
+.heading-md-semibold__75297,
+.heading-sm-semibold__75297 {
+  color: #7dcfff;
+}
+
+/* ====================================================================
+   SECTION 26: Scrollbar Styling
+   ==================================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(65, 72, 104, 0.4);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(65, 72, 104, 0.7);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ====================================================================
+   SECTION 27: Mentions & Channel Links
+   ==================================================================== */
+
+#app-mount .wrapper_d4fa29 {
+  color: var(--accent-color);
+  background: rgba(122, 162, 247, 0.1);
+  text-decoration: none !important;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+#app-mount .wrapper_d4fa29:hover {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+/* ====================================================================
+   SECTION 28: BetterDiscord / Vencord Support
+   ==================================================================== */
+
+/* BD Editor Controls */
+#bd-editor-controls {
+  background: #13131a;
+  color: var(--interactive-normal);
+}
+#floating-editor-window {
+  border-radius: 10px;
+}
+.floating-window-titlebar {
+  background-color: #13131a;
+}
+.floating-window #bd-editor-controls {
+  background-color: #16161e !important;
+  border-bottom: 1px solid #24283b;
+  box-shadow: none;
+}
+
+/* Monaco Editor (BD Custom CSS editor) */
+.monaco-editor,
+.monaco-editor-background,
+.monaco-editor .inputarea.ime-input,
+.monaco-editor .margin {
+  background-color: #1e1e2e !important;
+}
+
+/* BD Tab Bar */
+.bd-tab-item.selected {
+  cursor: default;
+  background: #414868;
+}
+
+/* BD Addon Cards */
+.bd-addon-error {
+  border-color: #24283b !important;
+  background: #1e1e2e !important;
+}
+.bd-addon-error-icon {
+  display: flex;
+  align-items: center;
+  background-color: #1a1b26;
+}
+.bd-addon-modal-footer .bd-button {
+  background-color: var(--brand-experiment);
+}
+.bd-addon-modal-footer .bd-button:hover {
+  background-color: var(--brand-experiment-560) !important;
+}
+.bd-addon-list .bd-addon-card {
+  background-color: #1e1e2e;
+  border: 1px solid rgba(65, 72, 104, 0.2);
+  border-radius: 8px;
+}
+
+/* BD Settings Button Colors */
+#bd-pub-button,
+.bd-addon-views .bd-view-button.selected,
+.bd-button {
+  background-color: var(--brand-experiment);
+}
+.bd-button:hover {
+  background-color: var(--brand-experiment-560);
+}
+
+/* ====================================================================
+   SECTION 29: Buttons & Form Controls
+   ==================================================================== */
+
+/* Primary brand buttons */
+.lookFilled-yCfaCM.colorPrimary-2AuQVo,
+.lookFilled__201d5.colorBrand__201d5 {
+  background-color: var(--brand-experiment);
+}
+.lookFilled-yCfaCM.colorPrimary-2AuQVo:hover,
+.lookFilled__201d5.colorBrand__201d5:hover {
+  background-color: var(--brand-experiment-560);
+}
+.lookLink-15mFoz.colorPrimary-2AuQVo {
+  color: var(--interactive-normal) !important;
+}
+.lookLink-15mFoz.colorPrimary-2AuQVo:hover {
+  color: var(--interactive-hover) !important;
+}
+
+/* Switches */
+.container-2nx-BQ[style*="background-color: rgb(59, 165, 92)"],
+[class*="switch"][class*="valueChecked"] {
+  background-color: #9ece6a !important;
+}
+
+/* Text inputs */
+.input-2g-os5.focused-1AtTHC,
+.input-2g-os5:focus {
+  border-color: var(--accent-color);
+}
+.input_df4dd0 {
+  background-color: #1e1e2e;
+  border: 1px solid #24283b;
+}
+.input_df4dd0:focus {
+  border-color: var(--accent-color);
+}
+
+/* ====================================================================
+   SECTION 30: User Profile
+   ==================================================================== */
+
+.profile__9c3be {
+  background-color: #16161e;
+}
+.userProfileOuterUnthemed-2b2rsv {
+  background-color: transparent;
+}
+.custom-user-profile-theme .profile__9c3be {
+  background-color: #16161e !important;
+}
+
+/* ====================================================================
+   SECTION 31: Stage / Activities
+   ==================================================================== */
+
+.container__955a3 {
+  background-color: #16161e;
+}
+
+/* ====================================================================
+   SECTION 32: Notices & Banners
+   ==================================================================== */
+
+.notice__31870[class*="colorInfo"] {
+  background-color: var(--accent-color);
+}
+.notice__31870[class*="colorDanger"] {
+  background-color: #f7768e;
+}
+.notice__31870[class*="colorWarning"] {
+  background-color: #e0af68;
+}
+.notice__31870[class*="colorPositive"] {
+  background-color: #9ece6a;
+}
+.notice__31870[class*="colorStreamer"] {
+  background-color: #bb9af7;
+}
+
+/* ====================================================================
+   SECTION 33: Status Colors
+   ==================================================================== */
+
+rect[fill="#23a55a"],
+rect[fill="hsl(139, calc(var(--saturation-factor, 1) * 47.3%), 43.9%)"] {
+  fill: #9ece6a !important;
+}
+rect[fill="#f0b232"],
+rect[fill="hsl(38, calc(var(--saturation-factor, 1) * 95.7%), 54.1%)"] {
+  fill: #e0af68 !important;
+}
+rect[fill="#f23f43"],
+rect[fill="hsl(359, calc(var(--saturation-factor, 1) * 82.6%), 59.4%)"] {
+  fill: #f7768e !important;
+}
+
+/* ====================================================================
+   SECTION 34: Visual Refresh / New UI
+   ==================================================================== */
+
+.visual-refresh .container_e131a9 {
+  background-color: #16161e;
+}
+.visual-refresh .tabBody__133bf {
+  background-color: #1a1b26;
+}
+.visual-refresh .sidebarResizeHandle__5e434:active,
+.visual-refresh .sidebarResizeHandle__5e434:hover {
+  background-color: var(--accent-color);
+}
+
+/* ====================================================================
+   SECTION 35: Threads
+   ==================================================================== */
+
+.container__8a031 {
+  background-color: #1e1e2e;
+  border: 1px solid rgba(65, 72, 104, 0.2);
+  border-radius: 8px;
+}
+
+/* ====================================================================
+   SECTION 36: Role Colors Desaturation Fix
+   ==================================================================== */
+
+.username_ec86aa.clickable_ec86aa {
+  filter: none !important;
+}
+
+/* ====================================================================
+   SECTION 37: Emoji Picker Area
+   ==================================================================== */
+
+.emojiPicker_c6c1f3 {
+  background-color: #16161e;
+}
+.searchBar__97492 {
+  background-color: #1e1e2e;
+}
+
+/* ====================================================================
+   SECTION 38: Message Links (Jump to Message)
+   ==================================================================== */
+
+[title^="https://discord.com/channels/"],
+[title^="https://ptb.discord.com/channels/"],
+[title^="https://canary.discord.com/channels/"] {
+  line-height: 0;
+  font-size: 0;
+}
+[title^="https://discord.com/channels/"]::before,
+[title^="https://ptb.discord.com/channels/"]::before,
+[title^="https://canary.discord.com/channels/"]::before {
+  content: "Jump to Message";
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ====================================================================
+   SECTION 39: Misc Overrides & Polish
+   ==================================================================== */
+
+/* Account and Server Join Date */
+.discordMemberCreatedAtIconContainer__09d4a {
+  padding: 0px;
+  background-color: #24283b;
+  border-radius: 50%;
+}
+
+/* Nitro gift */
+.lookFilled-1GseHa.colorPrimary-2AuQVo:not(:hover) {
+  color: var(--text-normal) !important;
+  background-color: #1a1b26 !important;
+}
+.lookFilled-1GseHa.colorPrimary-2AuQVo:disabled {
+  background-color: #16161e !important;
+}
+
+/* Server boost modal */
+.perk-19D_HN {
+  background-color: #16161e !important;
+}
+
+/* Connection modal */
+.focusLock-2tveLW[aria-label="Add Connection"] .root_f9a4c9 {
+  background-color: #13131a !important;
+}
+
+/* Hide unused buttons */
+button[aria-label="Send a gift"] {
+  display: none;
+}
+
+/* Progress bars */
+.barFill_a562c8 {
+  background-color: var(--accent-color);
+}
+
+/* Dividers */
+.divider__1de9c {
+  border-color: rgba(65, 72, 104, 0.3);
+}
+
+/* Chat background gradient removals */
+.chatTypingGradientAtBottom__36d07,
+.chatTypingGradientNotAtBottom__36d07,
+.chatGradient__36d07 {
+  display: none;
+}
+
+/* Stream Preview */
+.streamPreview-3qoMP4 {
+  background-color: #16161e !important;
+}
+.previewContainer-12U1H1 {
+  background-color: #1e1e2e !important;
+}
+
+/* Channel Notice */
+.channelNotice-tO6Tus {
+  background-color: #1e1e2e;
+}
+
+/* ====================================================================
+   END OF THEME
+   ==================================================================== */

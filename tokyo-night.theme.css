@@ -1,0 +1,34 @@
+/**
+ * @name Tokyo Night 
+ * @author Frost Queen (@frostqween)
+ * @version 1.0.0
+ * @description VSCode Tokyo Night Theme ported to 2026 Discord (Doesn't feature tokyo storm or any other variants)
+ * @source https://github.com/frostqween/TokyoNightDiscordTheme
+ */
+
+/* Import the main theme CSS */
+@import url("https://raw.githubusercontent.com/frostqween/TokyoNightDiscordTheme/tokyo-night-discord/main/tokyo-night.css");
+
+/* Customization */
+/*
+ * You can override any variable below to customize the theme.
+ * Color Palette Reference:
+  * Red (keywords/HTML):     #f7768e
+  * Orange (constants):      #ff9e64
+  * Yellow (params):         #e0af68
+  * Green (strings):         #9ece6a
+  * Teal (obj keys/links):   #73daca
+  * Light Cyan (regex):      #b4f9f8
+  * Cyan (lang support):     #2ac3de
+  * Sky Blue (properties):   #7dcfff
+  * Blue (functions):        #7aa2f7
+  * Purple (control):        #bb9af7
+  * White (variables):       #c0caf5
+  * Foreground:              #a9b1d6
+  * Comments:                #565f89
+  * BG Night:                #1a1b26
+ */
+
+.theme-dark {
+  --background-primary: #1a1b26;
+}
